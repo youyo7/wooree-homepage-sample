@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>우리그룹 wooree.com 홈페이지 시안</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;font-family:'Pretendard','Noto Sans KR','Malgun Gothic',system-ui,sans-serif;color:#141414;background:#fff;-webkit-font-smoothing:antialiased}
+.strip{flex:0 0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px 20px;border-bottom:1px solid #d9d9d9;font-size:13px;color:#555;background:#fff}
+.strip b{color:#141414;font-weight:600}
+.nums{display:flex;gap:4px}
+.nums button{width:32px;height:32px;border-radius:4px;border:1px solid #c9c9c9;background:#fff;color:#141414;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.nums button[aria-pressed="true"]{background:#141414;border-color:#141414;color:#fff}
+.nums button:focus-visible,.strip a:focus-visible{outline:2px solid #141414;outline-offset:2px}
+.strip a{margin-left:auto;color:#555;text-decoration:underline}
+iframe{flex:1 1 auto;width:100%;border:0;display:block}
+@media (max-width:600px){.strip{padding:8px 12px}.strip a{margin-left:0}}
+</style>
+</head>
+<body>
+<div class="strip">
+  <b>wooree.com 홈페이지 시안</b>
+  <div class="nums" role="group" aria-label="시안 선택">
+    <button type="button" data-v="1" aria-pressed="true" aria-label="시안 1 보기">1</button>
+    <button type="button" data-v="2" aria-pressed="false" aria-label="시안 2 보기">2</button>
+    <button type="button" data-v="3" aria-pressed="false" aria-label="시안 3 보기">3</button>
+    <button type="button" data-v="4" aria-pressed="false" aria-label="시안 4 보기">4</button>
+  </div>
+  <span id="vName"></span>
+  <a id="open" href="s/1.html" target="_blank" rel="noopener">새 창으로 보기</a>
+</div>
+<iframe id="view" src="s/1.html" title="홈페이지 시안"></iframe>
+<script>
+const names={1:'시안 A · 웜 라이트',2:'시안 B · 프리시전 화이트',3:'시안 C · 그래파이트',4:'시안 D · 코퍼레이트 블루'};
+const btns=document.querySelectorAll('.nums button');
+const view=document.getElementById('view'),open=document.getElementById('open'),vName=document.getElementById('vName');
+function show(v,push){
+  if(!names[v])v='1';
+  btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v?'true':'false'));
+  const src='s/'+v+'.html';
+  if(view.getAttribute('src')!==src)view.setAttribute('src',src);
+  open.href=src;vName.textContent=names[v];
+  if(push)history.replaceState(null,'','#'+v);
+}
+btns.forEach(b=>b.addEventListener('click',()=>show(b.dataset.v,true)));
+window.addEventListener('hashchange',()=>show(location.hash.slice(1),false));
+show(location.hash.slice(1)||'1',false);
+</script>
+</body>
+</html>
